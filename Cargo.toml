@@ -3,7 +3,7 @@ name = "zapping"
 version = "0.1.0"
 edition = "2021"
 description = "Cliente nativo de Zapping para Linux: GTK4 + libadwaita + libmpv"
-license = "MIT"
+license = "GPL-3.0-or-later"
 publish = false
 
 [dependencies]
