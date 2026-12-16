@@ -1,0 +1,27 @@
+[package]
+name = "zapping"
+version = "0.1.0"
+edition = "2021"
+description = "Cliente nativo de Zapping para Linux: GTK4 + libadwaita + libmpv"
+license = "MIT"
+publish = false
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.11", features = ["v4_16"] }
+adw = { package = "libadwaita", version = "0.9", features = ["v1_6"] }
+async-channel = "2"
+libloading = "0.8"
+qrcode = { version = "0.14", default-features = false }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = "3"
+webkit6 = "0.6"
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+sha1 = "0.10"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+rusqlite = "0.41"
+
+[profile.release]
+lto = "thin"
+strip = true

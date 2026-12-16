@@ -1,0 +1,477 @@
+/* LiveTV Design System (el de ~/src/livetv): tema oscuro, acento lima, Sora,
+   Figtree y JetBrains Mono. Todo está en px de una pantalla de 1920×1080;
+   style.rs multiplica cada valor en px por la escala de la ventana. */
+
+@define-color ink1000 #050608;
+@define-color ink950 #08090C;
+@define-color ink850 #14171E;
+@define-color ink800 #1B1F27;
+@define-color ink700 #262B35;
+@define-color ink600 #353B47;
+@define-color ink500 #4A5160;
+@define-color ink300 #9098A8;
+@define-color ink200 #B8BECA;
+@define-color ink50 #F2F4F7;
+@define-color accent #C2F02E;
+@define-color live #FF3D3D;
+@define-color surface1 #0E1015;
+@define-color surface2 @ink850;
+@define-color surface3 @ink800;
+@define-color raised @ink700;
+@define-color text_primary @ink50;
+@define-color text_secondary @ink200;
+@define-color text_tertiary @ink300;
+@define-color text_disabled @ink500;
+
+window.zapping,
+window.zapping > * {
+  background: @ink1000;
+  color: @text_primary;
+  font-family: "Figtree", sans-serif;
+  font-size: 24px;
+}
+
+.video { background: black; }
+
+/* Íconos simbólicos de Adwaita, en el color del texto. */
+image { -gtk-icon-size: 36px; }
+
+/* --- Inicio y errores ---------------------------------------------- */
+.splash,
+.activate {
+  background: radial-gradient(circle at 28% 22%, @ink800, @ink1000 72%);
+}
+.brand {
+  font-family: "Sora";
+  font-weight: 700;
+  font-size: 104px;
+  letter-spacing: -3px;
+}
+.brand-dot { color: @accent; }
+.splash-box { border-spacing: 32px; }
+.splash-status { font-size: 28px; color: @text_secondary; }
+.splash-hint { font-size: 22px; color: @text_tertiary; }
+.spinner { min-width: 56px; min-height: 56px; color: @accent; }
+
+/* --- Vincular el equipo -------------------------------------------- */
+.activate-box { border-spacing: 120px; margin: 54px 96px; }
+.activate-text { border-spacing: 28px; }
+.activate-brand {
+  font-family: "Sora";
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+.h1 {
+  font-family: "Sora";
+  font-weight: 700;
+  font-size: 72px;
+  letter-spacing: -2px;
+}
+.lead { font-size: 30px; color: @text_secondary; }
+.lead-url { font-family: "JetBrains Mono"; font-weight: 600; color: @accent; }
+.code { border-spacing: 20px; margin: 16px 0; }
+.code-digit {
+  min-width: 128px;
+  min-height: 160px;
+  border-radius: 20px;
+  background: @surface2;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12), 0 12px 32px rgba(0, 0, 0, 0.55);
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 96px;
+}
+.activate-status { font-size: 22px; color: @text_tertiary; }
+.activate-error { font-size: 22px; color: @live; }
+.qr-box { border-spacing: 24px; }
+.qr-plate {
+  min-width: 440px;
+  min-height: 440px;
+  border-radius: 28px;
+  background: white;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+.qr-picture { margin: 32px; }
+.caption { font-size: 22px; color: @text_tertiary; }
+.keys { font-size: 20px; color: @text_tertiary; }
+
+/* --- OSD sobre el video ---------------------------------------------- */
+.glass {
+  border-radius: 20px;
+  background: rgba(20, 23, 30, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+}
+
+/* Banner de canal: abajo, a lo ancho de la zona segura. */
+.banner {
+  margin: 0 96px 54px 96px;
+  padding: 20px 36px 20px 20px;
+  border-spacing: 28px;
+}
+.logo-frame {
+  min-width: 104px;
+  min-height: 104px;
+  border-radius: 14px;
+  background: @raised;
+}
+.logo-picture { margin: 14px; }
+.logo-initials {
+  font-family: "Sora";
+  font-weight: 800;
+  font-size: 32px;
+  color: @text_secondary;
+}
+.banner-channel { min-width: 480px; border-spacing: 8px; }
+.banner-row { border-spacing: 16px; }
+.banner-category { font-size: 20px; font-weight: 500; color: @text_tertiary; }
+.number {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 32px;
+  color: @accent;
+}
+.channel-name {
+  font-family: "Sora";
+  font-weight: 700;
+  font-size: 44px;
+  letter-spacing: -1px;
+}
+.banner-program {
+  padding-left: 32px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-spacing: 10px;
+}
+.program-title { font-weight: 600; font-size: 30px; }
+.program-title.empty { color: @text_tertiary; }
+.program-episode { font-size: 20px; color: @text_secondary; }
+.program-meta {
+  border-spacing: 20px;
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-size: 20px;
+  color: @text_secondary;
+}
+.program-left { color: @text_tertiary; }
+.program-next { font-size: 20px; font-weight: 500; color: @text_tertiary; }
+
+/* ProgressBar del design system: pista translúcida, relleno lima. */
+progressbar trough,
+progressbar progress {
+  min-height: 8px;
+  border-radius: 999px;
+  border: none;
+}
+progressbar trough { background: rgba(255, 255, 255, 0.18); }
+progressbar progress { background: @accent; }
+.program-meta progressbar trough,
+.program-meta progressbar progress { min-height: 6px; }
+.volume.muted progressbar progress { background: @text_disabled; }
+
+/* Badges: EN VIVO (rojo), contorno y vidrio. */
+.badge {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 1px;
+}
+.badge-live { background: @live; color: white; }
+.badge-outline { border: 2px solid rgba(255, 255, 255, 0.24); color: @text_secondary; }
+.badge-glass { background: rgba(20, 23, 30, 0.88); border: 2px solid rgba(255, 255, 255, 0.24); }
+.badge-accent { background: @accent; color: @ink950; }
+.badge.star { color: @accent; border-color: rgba(194, 240, 46, 0.5); }
+
+/* Volumen: toast abajo al centro; sube si el banner está a la vista. */
+.volume {
+  margin-bottom: 78px;
+  min-width: 720px;
+  padding: 22px 32px;
+  border-spacing: 24px;
+}
+.volume.raised { margin-bottom: 230px; }
+.volume-label { font-weight: 600; font-size: 24px; min-width: 110px; }
+.volume-value {
+  min-width: 48px;
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 26px;
+}
+.volume.muted image { color: @text_tertiary; }
+
+/* Número tecleado (arriba a la derecha) y modo (arriba a la izquierda). */
+.digits {
+  margin: 54px 96px;
+  padding: 16px 32px;
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 72px;
+  color: @accent;
+}
+.mode {
+  margin: 54px 96px;
+  padding: 14px 24px 14px 14px;
+  border-spacing: 16px;
+}
+.mode-time {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 24px;
+  color: @text_secondary;
+}
+
+/* Aviso del servidor (heartbeat): arriba al centro. */
+.toast {
+  margin-top: 54px;
+  min-width: 760px;
+  padding: 24px 32px;
+  border-spacing: 8px;
+}
+.toast-title { font-family: "Sora"; font-weight: 700; font-size: 30px; }
+.toast-body { font-size: 22px; color: @text_secondary; }
+.toast-hint { margin-top: 8px; font-size: 20px; color: @text_tertiary; }
+
+/* Cargando / sin señal / bloqueado, al centro del video. */
+.status { border-spacing: 24px; }
+.status-label {
+  font-weight: 600;
+  font-size: 28px;
+  color: @text_secondary;
+}
+.status-card {
+  min-width: 760px;
+  padding: 48px;
+  border-radius: 28px;
+  border-spacing: 16px;
+}
+.status-card image { -gtk-icon-size: 56px; color: @text_secondary; margin-bottom: 8px; }
+.status-title { font-family: "Sora"; font-weight: 600; font-size: 40px; letter-spacing: -1px; }
+.status-body { color: @text_secondary; }
+
+/* --- Diálogos: panel sobre un scrim ------------------------------------- */
+.scrim { background: rgba(5, 6, 8, 0.78); }
+.dialog {
+  min-width: 760px;
+  padding: 48px;
+  border-radius: 28px;
+  background: @surface2;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  border-spacing: 20px;
+}
+.dialog-title {
+  font-family: "Sora";
+  font-weight: 600;
+  font-size: 40px;
+  letter-spacing: -1px;
+}
+.dialog-body { color: @text_secondary; }
+.dialog-actions { border-spacing: 16px; margin-top: 16px; }
+.dialog image.dialog-icon { -gtk-icon-size: 48px; color: @text_secondary; }
+
+.button {
+  min-height: 68px;
+  padding: 0 32px;
+  border-radius: 999px;
+  border-spacing: 12px;
+  font-weight: 600;
+  font-size: 22px;
+}
+.button-primary {
+  background: @accent;
+  color: @ink950;
+  box-shadow: 0 0 0 4px white, 0 0 0 12px rgba(255, 255, 255, 0.18);
+}
+.button-secondary { background: rgba(255, 255, 255, 0.12); }
+
+.kbd {
+  min-width: 26px;
+  min-height: 30px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 17px;
+  color: @text_primary;
+}
+.button .kbd { background: rgba(0, 0, 0, 0.12); border-color: transparent; color: inherit; }
+.keys-row { border-spacing: 8px; font-size: 20px; color: @text_tertiary; }
+
+/* Filas tipo ListItem (menú y ajustes); la elegida con el anillo de foco. */
+.menu-list { border-spacing: 8px; }
+.menu-row {
+  min-height: 72px;
+  padding: 12px 28px;
+  border-radius: 14px;
+  background: @surface2;
+  border-spacing: 24px;
+  font-weight: 600;
+  font-size: 24px;
+}
+.menu-row.selected {
+  background: @raised;
+  box-shadow: inset 0 0 0 4px white, 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.menu-row.action { color: @text_secondary; }
+.menu-row.action.selected { color: @text_primary; }
+.menu-row.action image { color: @accent; -gtk-icon-size: 28px; }
+.menu-key {
+  min-width: 28px;
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 22px;
+  color: @text_tertiary;
+}
+.menu-current { font-size: 20px; font-weight: 500; color: @accent; }
+.menu-count { font-family: "JetBrains Mono"; font-size: 20px; color: @text_tertiary; }
+.setup-row { min-height: 104px; }
+.setup-description { margin-top: 6px; font-size: 20px; font-weight: 500; color: @text_tertiary; }
+.setup-value { font-size: 22px; color: @accent; }
+.switch {
+  min-width: 76px;
+  min-height: 42px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+.switch.on { background: @accent; }
+.switch-knob {
+  min-width: 32px;
+  min-height: 32px;
+  margin: 5px;
+  border-radius: 999px;
+  background: @ink50;
+}
+.switch.on .switch-knob { background: @ink950; }
+
+/* PIN parental: cuatro casillas. */
+.pin { border-spacing: 20px; margin: 8px 0; }
+.pin-box {
+  min-width: 96px;
+  min-height: 112px;
+  border-radius: 20px;
+  background: @surface1;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-size: 56px;
+}
+.pin-box.filled { box-shadow: inset 0 0 0 4px white; }
+.pin-error { min-height: 26px; font-size: 20px; color: @live; }
+
+/* --- Guía de programación (g) ----------------------------------------- */
+.guide {
+  padding: 54px 0 32px 96px;
+  background: rgba(8, 9, 12, 0.95);
+}
+.guide-header { min-height: 300px; margin-right: 96px; border-spacing: 48px; }
+.guide-info { border-spacing: 14px; padding-top: 8px; }
+.guide-meta { border-spacing: 12px; }
+.guide-channel { font-weight: 600; font-size: 22px; color: @text_secondary; }
+.guide-title {
+  font-family: "Sora";
+  font-weight: 700;
+  font-size: 56px;
+  letter-spacing: -1px;
+}
+.guide-time { font-family: "JetBrains Mono"; font-weight: 500; font-size: 22px; color: @text_secondary; }
+.guide-episode { font-size: 22px; color: @text_secondary; }
+.guide-description { color: @text_tertiary; }
+.guide-side { border-spacing: 24px; }
+.guide-clock { font-family: "JetBrains Mono"; font-weight: 600; font-size: 32px; color: @text_secondary; }
+.guide-art {
+  min-width: 360px;
+  min-height: 203px;
+  border-radius: 20px;
+  background: @surface2;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.guide-art-logo { margin: 48px; }
+.guide-grid { margin-top: 16px; }
+.guide-ruler { min-height: 48px; }
+.guide-ruler-now { font-weight: 600; font-size: 20px; color: @text_secondary; }
+.guide-ruler-mark {
+  padding-left: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.12);
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-size: 18px;
+  color: @text_tertiary;
+}
+.guide-rows { margin-top: 8px; border-spacing: 8px; }
+.guide-row { min-height: 104px; border-spacing: 8px; }
+.guide-row-channel {
+  min-width: 260px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: @surface1;
+  border-spacing: 16px;
+}
+.guide-row.focused .guide-row-channel { background: @surface3; }
+.guide-row-number {
+  min-width: 52px;
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-size: 18px;
+  color: @text_tertiary;
+}
+.guide-row-number.fav { color: @accent; }
+.guide-logo {
+  min-width: 52px;
+  min-height: 52px;
+  border-radius: 6px;
+  background: @raised;
+}
+.guide-logo-picture { margin: 6px; }
+.guide-row-name { font-weight: 600; font-size: 20px; }
+.guide-program {
+  padding: 0 20px;
+  border-radius: 10px;
+  background: @surface2;
+  border-spacing: 8px;
+}
+.guide-program.airing { background: @surface3; }
+.guide-program.past { background: @surface1; }
+.guide-program.past .guide-program-title { color: @text_secondary; }
+.guide-program.placeholder .guide-program-title { color: @text_tertiary; }
+.guide-program.focused {
+  background: white;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+.guide-program.focused .guide-program-title { color: @ink950; }
+.guide-program-title { font-weight: 600; font-size: 21px; }
+.guide-program-time {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-size: 16px;
+  color: @text_tertiary;
+}
+.guide-program.focused .guide-program-time { color: @ink600; }
+.guide-program-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 999px;
+  background: @live;
+}
+.guide-program image { -gtk-icon-size: 16px; color: @text_tertiary; }
+.guide-program.focused image { color: @ink600; }
+.guide-now {
+  min-width: 3px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: @live;
+}
+.guide-keys { margin-top: 16px; margin-right: 96px; }
+
+/* --- Ayuda (?) ---------------------------------------------------------- */
+.help {
+  margin-bottom: 54px;
+  padding: 24px 32px;
+  border-spacing: 14px 28px;
+}
+.help-item { border-spacing: 10px; font-size: 20px; color: @text_secondary; }
+
+.activate-alt { font-size: 22px; color: @text_secondary; margin-top: 12px; }
